@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Izumi Bérat, ingénieur CPE Lyon à Pau : automatisation et adoption de l'IA pour les PME. Candidature Responsable IA chez insitu.">
+    <meta name="robots" content="noindex">
+    <title>Izumi Bérat | Responsable IA en temps partagé pour PME</title>
+    <style>
+        /* CSS Custom Properties (Variables) */
+        :root {
+            --primary-color: #4A47FF;
+            --primary-dark: #3a37e0;
+            --secondary-color: #EDECFF;
+            --accent-color: #e66100;
+            --accent-light: #FFF8E1;
+            --text-color: #333333;
+            --text-light: #666666;
+            --background: #f9f9f9;
+            --white: #ffffff;
+            --border-color: #f0f0f0;
+            --shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-light: 0 2px 8px rgba(0,0,0,0.05);
+            --radius: 8px;
+            --transition: all 0.2s ease;
+        }
+        
+        /* Reduced Motion Preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+        
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 12px;
+            text-decoration: none;
+            z-index: 1000;
+            border-radius: 0 0 var(--radius) 0;
+            font-weight: 600;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+            outline: 3px solid var(--accent-color);
+            outline-offset: 2px;
+        }
+        
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--background);
+            font-size: 16px;
+        }
+        
+        /* Focus Styles for Accessibility */
+        a:focus,
+        button:focus {
+            outline: 3px solid var(--accent-color);
+            outline-offset: 3px;
+        }
+        
+        /* Header styling - Clean gradient version */
+        .header {
+            background: linear-gradient(135deg, #FDECEC 0%, #F5F3FF 100%);
+            color: var(--text-color);
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(74, 71, 255, 0.1);
+        }
+        
+        .header-content h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        
+        .header-content .title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+        
+        .header-content .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+            font-style: normal;
+        }
+        
+        .header-content .contact-info a,
+        .header-content .contact-info .contact-details {
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .header-content .contact-info a:hover {
+            text-decoration: underline;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+        
+        .header-content .contact-info a:focus {
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .header-content .contact-info .contact-details {
+            color: var(--text-color);
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Keep contact details (location & phone) on one line */
+        .contact-details {
+            white-space: nowrap;
+        }
+        
+        /* Tagline styling */
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed rgba(74, 71, 255, 0.2);
+        }
+        
+        /* Main content area */
+        main {
+            margin-bottom: 40px;
+        }
+        
+        /* Section styling */
+        .section {
+            background: var(--white);
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        /* Resume sections */
+        .summary-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tag {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(74, 71, 255, 0.1);
+        }
+        
+        .experience-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+        
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+            gap: 10px;
+        }
+        
+        .job-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+        
+        .company {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .location {
+            font-weight: 500;
+            color: var(--text-light);
+            font-style: italic;
+        }
+        
+        .date {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .job-description {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .bullet-points {
+            padding-left: 20px;
+        }
+        
+        .bullet-points li {
+            margin-bottom: 8px;
+        }
+        
+        /* Cover letter and answers */
+        .cover-letter {
+            background: var(--secondary-color);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .cover-letter p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .question-answer {
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .question {
+            font-weight: 600;
+            color: #b35000;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .answer-bullets {
+            padding-left: 20px;
+        }
+        
+        .answer-bullets li {
+            margin-bottom: 10px;
+        }
+        
+        /* Skills section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .skill-category h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .skill-list {
+            list-style-type: none;
+            padding-left: 5px;
+        }
+        
+        .skill-list li {
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skill-list li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+        }
+        
+        /* Language flags with accessibility */
+        .language-flag {
+            display: inline-block;
+            width: 20px;
+            height: 15px;
+            margin-right: 8px;
+            vertical-align: middle;
+            border-radius: 2px;
+            border: 1px solid rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .french-flag {
+            background: linear-gradient(to right, #002395 33%, white 33%, white 66%, #ed2939 66%);
+        }
+        
+        .japanese-flag {
+            background: white;
+            position: relative;
+        }
+        
+        .japanese-flag:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: #bc002d;
+            border-radius: 50%;
+        }
+        
+        .english-flag {
+            background: white;
+            position: relative;
+        }
+        
+        .english-flag:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                0deg,
+                transparent 45%,
+                #C8102E 45%,
+                #C8102E 55%,
+                transparent 55%
+            ),
+            linear-gradient(
+                90deg,
+                transparent 45%,
+                #C8102E 45%,
+                #C8102E 55%,
+                transparent 55%
+            );
+        }
+        
+        .spanish-flag {
+            background: linear-gradient(to bottom, #C60B1E 33%, #FFC400 33%, #FFC400 66%, #C60B1E 66%);
+        }
+        
+        /* External link indicator */
+        .external-link::after {
+            content: " ↗";
+            font-size: 0.9em;
+            line-height: 1;
+        }
+        
+        /* Highlighted key skills */
+        .highlighted-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .highlight-skill {
+            background: var(--accent-light);
+            color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(230, 97, 0, 0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e6e6e6;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Professional summary header */
+        .professional-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .professional-header h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+        
+        .professional-header .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        /* Print styles */
+        @media print {
+            .skip-link,
+            .footer {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                padding: 10px;
+                font-size: 12pt;
+                max-width: 100%;
+            }
+            
+            .header {
+                background: #F5F3FF !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+                print-color-adjust: exact;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .header-content h1,
+            .header-content .title,
+            .header-content .contact-info a,
+            .header-content .contact-info .contact-details {
+                color: #000000;
+            }
+            
+            .section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            
+            .contact-info a[href]:after,
+            .contact-info .contact-details:after {
+                content: " (" attr(href) ")";
+                font-size: 0.9em;
+                font-weight: normal;
+            }
+            
+            a {
+                text-decoration: underline;
+                color: #000;
+            }
+            
+            .section-title {
+                page-break-after: avoid;
+            }
+            
+            .experience-item {
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header-content h1 {
+                font-size: 2.3rem;
+            }
+            
+            .header-content .title {
+                font-size: 1.3rem;
+            }
+            
+            .header-content .contact-info {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                justify-items: center;
+            }
+            
+            /* Make contact details span full width on mobile */
+            .header-content .contact-info .contact-details {
+                grid-column: 1 / -1;
+                justify-content: center;
+                width: 100%;
+                max-width: 400px;
+                text-align: center;
+                padding: 12px;
+                white-space: normal; /* Allow natural wrapping */
+                min-height: 44px;
+                font-size: 0.95rem;
+            }
+            
+            .header-content .contact-info a {
+                justify-content: center;
+                width: 100%;
+                min-height: 44px;
+                font-size: 0.95rem;
+                padding: 10px 12px;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .job-header {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .job-title-company {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+            }
+            
+            .professional-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .professional-header .subtitle {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header {
+                padding: 25px 15px;
+            }
+            
+            .header-content h1 {
+                font-size: 2rem;
+            }
+            
+            .header-content .title {
+                font-size: 1.1rem;
+            }
+            
+            /* Adjust contact info for very small screens */
+            .header-content .contact-info {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .header-content .contact-info .contact-details {
+                grid-column: 1;
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+            
+            .header-content .contact-info a {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .highlighted-skills {
+                gap: 6px;
+            }
+            
+            .highlight-skill {
+                padding: 6px 12px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        /* Special handling for medium-small screens */
+        @media (max-width: 600px) and (min-width: 481px) {
+            .header-content .contact-info {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .header-content .contact-info .contact-details {
+                font-size: 0.9rem;
+                padding: 10px 8px;
+            }
+            
+            .header-content .contact-info a {
+                font-size: 0.9rem;
+                padding: 10px 8px;
+            }
+        }
+        
+        /* Dark mode preference */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text-color: #e0e0e0;
+                --text-light: #a0a0a0;
+                --background: #121212;
+                --white: #1e1e1e;
+                --border-color: #333333;
+                --shadow: 0 4px 12px rgba(0,0,0,0.3);
+                --shadow-light: 0 2px 8px rgba(0,0,0,0.2);
+            }
+            
+            .header {
+                background: linear-gradient(135deg, #2a1a1a 0%, #1a1a2a 100%);
+                border-color: rgba(74, 71, 255, 0.2);
+            }
+            
+            .cover-letter {
+                background: #252540;
+            }
+            
+            .question-answer {
+                background: #332a1a;
+            }
+            
+            .tag {
+                background: rgba(74, 71, 255, 0.15);
+            }
+            
+            .highlight-skill {
+                background: rgba(230, 97, 0, 0.15);
+                border-color: rgba(230, 97, 0, 0.3);
+            }
+            
+            .header-content .contact-info a,
+            .header-content .contact-info .contact-details {
+                background: rgba(255, 255, 255, 0.1);
+                color: #e0e0e0;
+            }
+            
+            .header-content .contact-info a:hover {
+                background: rgba(255, 255, 255, 0.15);
+            }
+            
+            .location {
+                color: #b0b0b0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Aller au contenu</a>
+    <header class="header" role="banner">
+        <div class="header-content">
+            <h1>Izumi Bérat</h1>
+            <div class="title">Responsable IA en temps partagé | Automatisation et adoption de l'IA pour les PME</div>
+            <address class="contact-info" aria-label="Coordonnées">
+                <span class="contact-details">Pau | +33 (0)7 84 52 99 22</span>
+                <a href="mailto:izumib@gmail.com">📧 izumib@gmail.com</a>
+                <a href="https://linkedin.com/pub/izumi-b%C3%A9rat/25/a84/a08/" target="_blank" rel="noopener noreferrer" class="external-link">🔗 LinkedIn</a>
+                <a href="https://izutech.fr" target="_blank" rel="noopener noreferrer" class="external-link">🌐 izutech.fr</a>
+            </address>
+            <div class="tagline">Ingénieur CPE Lyon. Je pars d'un vrai problème métier, je choisis l'outil adapté, et j'accompagne les équipes jusqu'à ce qu'il soit vraiment utilisé.</div>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="section cover-letter" aria-labelledby="why-title">
+            <h2 class="section-title" id="why-title">Pourquoi insitu</h2>
+            <p>Depuis 2024, j'aide des petites entreprises autour de Pau à gagner du temps avec l'IA et l'automatisation. Le modèle d'insitu, quelques jours par semaine chez plusieurs PME, c'est déjà mon quotidien. Ce qui me manque, c'est une équipe, et c'est ce qui me motive.</p>
+            <p>Une PME peut en théorie tout faire seule avec l'IA. En pratique, selon le baromètre France Num 2026, 40 % des TPE-PME l'utilisent mais seulement 19 % paient un outil. Ce qui manque n'est pas l'outil : c'est quelqu'un qui choisit, met en place, mesure, et répond du résultat. Je veux prendre cette responsabilité chez vos clients, et laisser derrière moi des équipes autonomes, pas une dépendance.</p>
+        </section>
+
+        <section class="section" aria-labelledby="method-title">
+            <div class="professional-header">
+                <h2 id="method-title">Ma méthode chez une PME</h2>
+                <div class="subtitle">Des indicateurs simples, mesurés avant et après</div>
+            </div>
+            <ul class="bullet-points">
+                <li><strong>Audit court</strong> : où part le temps, quels outils sont déjà en place, quelles données.</li>
+                <li><strong>2 ou 3 cas d'usage</strong>, avec un responsable nommé chez le client pour chacun.</li>
+                <li><strong>Point de départ mesuré</strong>, puis 3 indicateurs par cas : temps (heures par semaine, minutes par devis), qualité (% de documents corrigés à la main), adoption (% d'utilisateurs actifs).</li>
+                <li><strong>Prototype en 1 à 2 semaines</strong>, déploiement, puis revue avec le dirigeant à 30, 60 et 90 jours.</li>
+                <li><strong>Construire ou acheter</strong> : les logiciels du marché pour le standard (compta, paie, e-facturation), du sur-mesure seulement pour ce qui est propre au client, et seulement si quelqu'un en sera responsable.</li>
+                <li><strong>Données et coûts cadrés dès le départ</strong> : hébergement européen, RGPD, humain dans la boucle, plafond de dépense.</li>
+            </ul>
+            <div class="highlighted-skills">
+                <span class="highlight-skill">Cadrage de cas d'usage IA</span>
+                <span class="highlight-skill">Automatisation des processus</span>
+                <span class="highlight-skill">Conduite du changement</span>
+                <span class="highlight-skill">Pilotage par indicateurs</span>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="experience-title">
+            <h2 class="section-title" id="experience-title">Expérience</h2>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div class="job-title-company">
+                        <div><span class="job-title">Fondateur, consultant IA et automatisation</span> <span class="company">· IzuTech</span></div>
+                        <div class="location">Pau</div>
+                    </div>
+                    <div class="date">05/2024 – aujourd'hui</div>
+                </div>
+                <ul class="bullet-points">
+                    <li><strong>Modernisation d'une application métier (PME du BTP, 20–49 salariés)</strong> : audit complet d'une application Access des années 90 (environ 370 requêtes et 6 500 lignes de VBA), entretiens sur place avec les utilisateurs, rapport en français simple. Nouvelle application web (Python/Django, SQL Server) sur les 5 modules réellement utilisés, avec e-facture Factur-X, tests automatisés et bascule en parallèle sans toucher à la production.</li>
+                    <li><strong>Démos IA en ligne</strong> (<a href="https://izutech.fr/demo.html" target="_blank" rel="noopener noreferrer" class="external-link">izutech.fr/demo.html</a>) : assistant qui répond uniquement à partir du contenu du site (RAG), lecteur de documents, calculateur de temps gagné. Mistral hébergé en Europe, sans entraînement sur les données, avec plafond de dépense.</li>
+                    <li><strong>Prospection automatisée</strong> : recherche d'entreprises locales, suivi dans un tableau, emails personnalisés relus et envoyés à la main. Les retours terrain m'ont fait recentrer l'offre sur des outils internes plutôt que des chatbots clients.</li>
+                    <li><strong>Prototypes no-code (Make.com)</strong> pour simplifier des processus de PME.</li>
+                    <li><strong>Aide numérique aux seniors</strong> (<a href="https://seniors.izutech.fr" target="_blank" rel="noopener noreferrer" class="external-link">seniors.izutech.fr</a>) : accompagnement patient, sans jargon, et guides pas à pas.</li>
+                    <li><strong>Interprétariat japonais–français</strong> : deux semaines sur site pour un acheteur japonais chez un sous-traitant aéronautique près de Pau.</li>
+                    <li><strong>Application « Play Now »</strong> : pilotée de bout en bout, du besoin à la publication sur l'App Store et Google Play.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div class="job-title-company">
+                        <div><span class="job-title">Ingénieur support technique senior (cadre)</span> <span class="company">· SimpliField</span></div>
+                        <div class="location">Télétravail</div>
+                    </div>
+                    <div class="date">04/2023 – 04/2024</div>
+                </div>
+                <ul class="bullet-points">
+                    <li>Encadré une équipe de 3 ingénieurs sur les incidents prioritaires de clients grands comptes en Europe, aux États-Unis et au Japon.</li>
+                    <li>Traduit les difficultés des clients en tâches priorisées pour les équipes techniques.</li>
+                    <li>Repensé la documentation et les procédures de diagnostic, ce qui a réduit le délai de résolution des escalades de niveau 3.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div class="job-title-company">
+                        <div><span class="job-title">Directeur des initiatives web</span> <span class="company">· Columbia University</span></div>
+                        <div class="location">New York</div>
+                    </div>
+                    <div class="date">08/2013 – 08/2016</div>
+                </div>
+                <ul class="bullet-points">
+                    <li>Porté les besoins métier de la migration des systèmes centraux vers AWS et Salesforce, en lien avec la DSI, pour une levée de fonds de plusieurs milliards de dollars.</li>
+                    <li>Supervisé plus de 11 systèmes critiques avec une disponibilité de 99,9 %.</li>
+                    <li>Constitué et accompagné une équipe de développeurs en mode Agile.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div class="job-title-company">
+                        <div><span class="job-title">Chef de produit</span> <span class="company">· NPower</span></div>
+                        <div class="location">New York / Pune</div>
+                    </div>
+                    <div class="date">04/2011 – 04/2013</div>
+                </div>
+                <ul class="bullet-points">
+                    <li>Mis en place Scrum : cycles de livraison réduits de 6 mois à moins d'un mois.</li>
+                    <li>Organisé la remontée des besoins utilisateurs : +400 % de retours, 50 % des demandes intégrées au produit.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div class="job-title-company">
+                        <div><span class="job-title">Consultant IT</span> <span class="company">· MUFG (Bank of Tokyo-Mitsubishi)</span></div>
+                        <div class="location">New York</div>
+                    </div>
+                    <div class="date">02/2011 – 04/2011</div>
+                </div>
+                <ul class="bullet-points">
+                    <li>Migration de l'outil de gestion de projet (IBM vers Microsoft EPM), guides et ateliers : adoption sans interruption d'activité.</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div class="job-title-company">
+                        <div><span class="job-title">Pause de carrière : voyage en famille et projets indépendants</span></div>
+                    </div>
+                    <div class="date">09/2016 – 04/2023</div>
+                </div>
+                <div class="job-description">Plusieurs années de voyage en Asie et en Europe, avec des missions freelance (architecture SEO, traduction technique EN/FR).</div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-header">
+                    <div class="job-title-company">
+                        <div><span class="job-title">Ingénieur système</span> <span class="company">· Agence spatiale européenne (ESA)</span></div>
+                    </div>
+                    <div class="date">07/2006 – 07/2007</div>
+                </div>
+                <div class="job-description">Analyse technique des réponses aux appels d'offres de la mission BepiColombo, échanges entre l'ESA et la JAXA.</div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="watch-title">
+            <h2 class="section-title" id="watch-title">Veille IA</h2>
+            <p>En 2026, j'ai suivi 39 talks de The Product Crew sur la transformation IA : adoption à grande échelle (PayFit), maîtrise des coûts (PayFit, Trainline), IA et données de santé (Qare, Alan), IA-first en ingénierie (Doctolib), agents en production (Forest). Ce qui revient partout : partir des usages, cadrer les données, suivre les coûts.</p>
+        </section>
+
+        <section class="section" aria-labelledby="education-title">
+            <h2 class="section-title" id="education-title">Formation</h2>
+            <ul class="bullet-points">
+                <li><strong>Diplôme d'ingénieur (Bac+5)</strong>, CPE Lyon, top 10 % de la promotion, 2006</li>
+                <li><strong>Master en télécommunications</strong> (année d'échange), Queen's University, Canada, 2004</li>
+                <li><strong>Certified Scrum Product Owner (CSPO)</strong></li>
+            </ul>
+        </section>
+
+        <section class="section" aria-labelledby="skills-title">
+            <h2 class="section-title" id="skills-title">Compétences et langues</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>IA et automatisation</h4>
+                    <ul class="skill-list">
+                        <li>Mistral (API, UE), Claude</li>
+                        <li>RAG, agents simples</li>
+                        <li>Make.com (no-code)</li>
+                        <li>Cloudflare Workers</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Technique</h4>
+                    <ul class="skill-list">
+                        <li>Python, Django</li>
+                        <li>SQL, SQL Server</li>
+                        <li>AWS, Salesforce, API</li>
+                        <li>Tests automatisés (CI)</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Pilotage</h4>
+                    <ul class="skill-list">
+                        <li>Gestion de projet, Agile/Scrum</li>
+                        <li>Recette (UAT)</li>
+                        <li>Conduite du changement, formation</li>
+                        <li>Indicateurs et ROI</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Langues</h4>
+                    <ul class="skill-list">
+                        <li>Français (langue maternelle)</li>
+                        <li>Japonais (langue maternelle)</li>
+                        <li>Anglais (courant)</li>
+                        <li>Espagnol (conversationnel)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <p>Candidature Responsable IA – insitu | Mise à jour : décembre 2026</p>
+    </footer>
+</body>
+</html>
